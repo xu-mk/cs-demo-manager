@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSDA 2D Player</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <h1>CSDA 2D Player</h1>
+          <p>读取 cs-demo-analyzer 导出的 out 目录，在雷达上按 tick 回放人物位置</p>
+        </div>
+        <div class="actions">
+          <button id="open-folder" type="button">打开 out 目录</button>
+          <label class="file-label">
+            选择文件
+            <input id="open-files" type="file" multiple accept=".csv,.json,text/csv,application/json" />
+          </label>
+          <button id="load-sample" type="button" class="secondary">加载示例</button>
+        </div>
+      </header>
+
+      <section id="status" class="status">请选择 <code>F:\csda\out</code> 这类 CSDA 导出目录（需包含 <code>*_demo.csv</code> 与 <code>*_positions.csv</code>）。</section>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <div class="meta" id="meta">尚未加载数据</div>
+          <div class="rounds" id="rounds"></div>
+          <div class="players" id="players"></div>
+        </aside>
+        <section class="stage">
+          <canvas id="radar" width="1024" height="1024"></canvas>
+          <div class="controls">
+            <button id="play" type="button" disabled>播放</button>
+            <button id="prev-round" type="button" disabled>上一回合</button>
+            <button id="next-round" type="button" disabled>下一回合</button>
+            <label>
+              速度
+              <select id="speed" disabled>
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1x</option>
+                <option value="2">2x</option>
+                <option value="4">4x</option>
+              </select>
+            </label>
+            <label class="timeline">
+              Tick
+              <input id="seek" type="range" min="0" max="0" value="0" disabled />
+              <span id="tick-label">0</span>
+            </label>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
